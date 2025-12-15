@@ -1,0 +1,34 @@
+{
+	"info": {
+		"name": "JobMatch Tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Setup Index",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": { "raw": "http://localhost:3000/setup", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["setup"] }
+			}
+		},
+		{
+			"name": "2. Subscribe Alex",
+			"request": {
+				"method": "POST",
+				"header": [ { "key": "Content-Type", "value": "application/json" } ],
+				"body": { "mode": "raw", "raw": "{\n    \"userName\": \"Alex\",\n    \"desiredSkill\": \"Python\",\n    \"requiresRemote\": true\n}" },
+				"url": { "raw": "http://localhost:3000/subscribe", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["subscribe"] }
+			}
+		},
+		{
+			"name": "3. Post Job (Match)",
+			"request": {
+				"method": "POST",
+				"header": [ { "key": "Content-Type", "value": "application/json" } ],
+				"body": { "mode": "raw", "raw": "{\n    \"jobTitle\": \"Python Dev\",\n    \"jobSkills\": \"Python\",\n    \"isRemote\": true\n}" },
+				"url": { "raw": "http://localhost:3000/new-job", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["new-job"] }
+			}
+		}
+	]
+}

@@ -1,0 +1,41 @@
+openapi: 3.0.0
+info:
+  title: JobMatch Reverse Search API
+  version: 1.0.0
+paths:
+  /setup:
+    post:
+      summary: Initialize Index
+      responses:
+        '200':
+          description: OK
+  /subscribe:
+    post:
+      summary: Save User Preferences
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userName: { type: string }
+                desiredSkill: { type: string }
+                requiresRemote: { type: boolean }
+      responses:
+        '200':
+          description: Subscribed
+  /new-job:
+    post:
+      summary: Post Job & Find Matches
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                jobTitle: { type: string }
+                jobSkills: { type: string }
+                isRemote: { type: boolean }
+      responses:
+        '200':
+          description: Matches found

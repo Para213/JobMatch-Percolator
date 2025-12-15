@@ -1,0 +1,24 @@
+{
+  "mappings": {
+    "properties": {
+      "query": {
+        "type": "percolator"
+      },
+      "title": {
+        "type": "text"
+      },
+      "skills": {
+        "type": "keyword"
+      },
+      "remote": {
+        "type": "boolean"
+      },
+      "user_meta": {
+        "properties": {
+          "name": { "type": "keyword" },
+          "skill": { "type": "keyword" }
+        }
+      }
+    }
+  }
+}
